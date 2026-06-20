@@ -44,7 +44,7 @@ jobs:
             runner: macos-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -130,7 +130,7 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -179,7 +179,7 @@ jobs:
     needs: [build-cli, build-macos-app]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # need tags + log for release notes
 
@@ -229,7 +229,7 @@ jobs:
       # records {who built it, what workflow, what commit, what
       # builder image} into the GitHub Attestation API. Verifiable
       # with `gh attestation verify <file> --owner DatanoiseTV`.
-      - uses: actions/attest-build-provenance@v1
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             release-files/*.tar.gz
